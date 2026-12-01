@@ -299,6 +299,58 @@ footer{max-width:var(--maxw); margin:0 auto; padding:2rem 1.5rem 3rem; color:var
   .stat b{font-size:1.05rem;}
 }
 </style>
+
+<!-- ============================================================
+     TAMBAHAN: Gaya untuk seksi "Panduan Berdasarkan Tipe File"
+     Dipisah dari <style> asli supaya perubahan pada bagian bawaan
+     tetap minimal & mudah dilacak. Memakai variabel warna yang sama
+     dari :root di atas sehingga otomatis ikut tema gelap/terang.
+     ============================================================ -->
+<style id="filetype-guide-styles">
+  .filetype-pills{display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;}
+  .filetype-pill{
+    font-family:var(--font-sans); font-size:0.82rem; padding:0.45rem 0.9rem; border-radius:999px;
+    border:1px solid var(--line); background:var(--bg-panel); color:var(--ink-dim); cursor:pointer;
+  }
+  .filetype-pill:hover{border-color:var(--amber); color:var(--ink);}
+  .filetype-pill.active{border-color:var(--amber); color:var(--ink); background:color-mix(in srgb, var(--amber) 16%, var(--bg-panel)); font-weight:600;}
+
+  .filetype-panel{display:none;}
+  .filetype-panel.active{display:block;}
+  .filetype-panel-head{
+    display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
+    margin-bottom:0.4rem;
+  }
+  .filetype-panel-head h4{margin:0.1rem 0 0; font-size:1.2rem;}
+  .filetype-ext{font-family:var(--font-mono); font-size:0.74rem; color:var(--amber);}
+  .filetype-magic{font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-faint); white-space:nowrap;}
+  .filetype-magic code{background:var(--bg-code); color:var(--teal); padding:0.1rem 0.35rem; border-radius:4px;}
+  .filetype-intro{color:var(--ink-dim); font-size:0.92rem; max-width:80ch; margin:0 0 1.4rem;}
+
+  .decision-flow{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.2rem;}
+  .flow-step{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.1rem 1.25rem; box-shadow:var(--shadow); position:relative;
+  }
+  .flow-step:not(:last-child)::after{
+    content:""; position:absolute; left:1.65rem; bottom:-1.25rem; width:2px; height:1.25rem;
+    background:var(--line);
+  }
+  .flow-step-head{display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;}
+  .flow-num{
+    width:28px; height:28px; border-radius:50%; background:var(--amber); color:var(--amber-ink);
+    font-family:var(--font-mono); font-weight:700; font-size:0.85rem; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .flow-step-head h4{margin:0; font-size:1rem;}
+  .flow-note{color:var(--ink-dim); font-size:0.86rem; margin:0.6rem 0 0;}
+  .flow-alt{margin-top:0.9rem; padding-top:0.9rem; border-top:1px dashed var(--line-soft);}
+  .flow-alt-label{display:block; font-size:0.78rem; color:var(--rose); margin-bottom:0.6rem; font-weight:600;}
+  .flow-alt-item{margin-bottom:0.7rem;}
+  .flow-alt-item:last-child{margin-bottom:0;}
+  .flow-alt-note{color:var(--ink-faint); font-size:0.82rem; margin:0.45rem 0 0;}
+</style>
+
 </head>
 <body>
 
@@ -336,12 +388,12 @@ footer{max-width:var(--maxw); margin:0 auto; padding:2rem 1.5rem 3rem; color:var
     <section class="hero">
       <span class="hero-eyebrow"><i></i>Live Reference · Kali Linux</span>
       <h1>Panduan investigasi CTF Digital Forensics</h1>
-      <p>Kumpulan command terminal yang paling sering dipakai pemain CTF: identifikasi berkas, decoding berlapis, steganografi gambar &amp; audio, file carving, bedah PCAP &amp; memory dump, hingga artefak sistem dan Android. Setiap command dilengkapi fungsi, opsi, indikasi penggunaan, dan one-liner siap pakai.</p>
+      <p>Kumpulan command terminal yang paling sering dipakai pemain CTF: identifikasi berkas, decoding berlapis, steganografi gambar &amp; audio, file carving, bedah PCAP &amp; memory dump, hingga artefak sistem dan Android. Setiap command dilengkapi fungsi, opsi, indikasi penggunaan, dan one-liner siap pakai. Bingung mulai dari mana? Lihat seksi <strong>Panduan Berdasarkan Tipe File</strong> untuk alur command berurutan lengkap dengan alternatifnya.</p>
       <div class="hero-stats">
         <div class="stat"><b>41+</b><span>Command &amp; Tool</span></div>
         <div class="stat"><b>6</b><span>Tahap Investigasi</span></div>
         <div class="stat"><b>1-klik</b><span>Salin Perintah</span></div>
-        <div class="stat"><b>ID</b><span>Bahasa Indonesia</span></div>
+        <div class="stat"><b>15</b><span>Tipe File Dipandu</span></div>
       </div>
     </section>
 
@@ -2586,6 +2638,2878 @@ footer{max-width:var(--maxw); margin:0 auto; padding:2rem 1.5rem 3rem; color:var
       </article>
       </div>
     </section>
+
+    <!-- ======================================================
+         TAMBAHAN: Seksi "Panduan Berdasarkan Tipe File"
+         Alur command berurutan + alternatif per jenis berkas.
+         ====================================================== -->
+    <section class="stage" id="filetypes" data-stage="filetypes">
+      <div class="stage-head">
+        <span class="stage-num">FT</span>
+        <div>
+          <span class="stage-eyebrow">Panduan Cepat</span>
+          <h3>Panduan Berdasarkan Tipe File</h3>
+        </div>
+      </div>
+      <p class="stage-desc">Tidak yakin harus mulai dari mana? Pilih tipe berkas yang kamu hadapi, lalu ikuti alurnya dari atas ke bawah. Setiap langkah punya command utama <strong>dan</strong> command alternatif untuk dicoba kalau langkah pertama tidak memberi hasil.</p>
+
+      <div class="filetype-pills" id="filetypePills" role="tablist" aria-label="Pilih tipe berkas">
+        <button type="button" class="filetype-pill active" data-filetype-pill="png">PNG</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="jpeg">JPEG / JPG</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="gif">GIF</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="bmp">BMP</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="pdf">PDF</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="txt">TXT / Plaintext</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="archive">Arsip (ZIP/RAR/7z)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="audio">Audio (WAV/MP3)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="video">Video (MP4/AVI/MKV)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="pcap">PCAP (Jaringan)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="diskimage">Disk Image (.img/.dd/E01)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="memdump">Memory Dump (.raw/.mem/.vmem)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="apk">APK (Android)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="office">Dokumen Office (DOCX/XLSX/PPTX)</button>
+        <button type="button" class="filetype-pill" data-filetype-pill="unknown">Tidak Diketahui / Tanpa Ekstensi</button>
+      </div>
+
+      <div class="filetype-panels" id="filetypePanels">
+        <div class="filetype-panel active" data-filetype-panel="png">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.png</span>
+            <h4>PNG</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>89 50 4E 47 0D 0A 1A 0A</code></span>
+        </div>
+        <p class="filetype-intro">PNG adalah format paling umum dipakai soal steganografi CTF. Selalu asumsikan tiga kemungkinan sekaligus: metadata tersembunyi, berkas lain yang ditempel setelah penanda akhir <code>IEND</code>, atau data yang disisipkan di bit paling tidak signifikan (LSB) tiap piksel.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi tipe asli berkas</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b -i target.png</pre>
+        </div>
+          <p class="flow-note">Pastikan berkas memang PNG sah sebelum melangkah lebih jauh.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd -l 16 target.png</pre>
+        </div>
+              <p class="flow-alt-note">Cocokkan 16 byte pertama secara manual ke tabel magic bytes PNG jika <code>file</code> tidak mengenalinya.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Periksa metadata tersembunyi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool -a -u -g1 target.png</pre>
+        </div>
+          <p class="flow-note">Cari komentar, author, atau tag kustom yang sering memuat potongan flag.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings -n 6 target.png | grep -iE &quot;flag|ctf|pico&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Jika exiftool bersih, saring langsung string yang terbaca dari data biner.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Periksa struktur chunk & footer</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>pngcheck -vtp7f target.png</pre>
+        </div>
+          <p class="flow-note">Kartu akan menampilkan CRC error atau dimensi IHDR yang dicurigai dimanipulasi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd target.png | tail -n 20</pre>
+        </div>
+              <p class="flow-alt-note">Periksa manual apakah ada byte tambahan setelah penanda <code>IEND</code> (<code>49 45 4E 44 AE 42 60 82</code>).</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Ekstrak berkas yang mungkin tertanam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk -e --dd=&quot;.*&quot; target.png</pre>
+        </div>
+          <p class="flow-note">Jika ada arsip/gambar kedua menempel, binwalk otomatis memisahkannya ke folder <code>_target.png.extracted/</code>.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>dd if=target.png of=extra.bin bs=1 skip=OFFSET</pre>
+        </div>
+              <p class="flow-alt-note">Potong manual mulai dari offset yang ditunjukkan binwalk bila ekstraksi otomatis gagal.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek steganografi LSB pada piksel</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zsteg -a target.png</pre>
+        </div>
+          <p class="flow-note">Memindai ratusan kombinasi bit-plane sekaligus; hasil bermakna biasanya muncul sebagai teks atau magic bytes lain.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -c &quot;from PIL import Image; im=Image.open(&#x27;target.png&#x27;); print(list(im.getdata())[:20])&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Ekstraksi LSB manual dengan PIL jika zsteg tidak mendeteksi pola apa pun.</p>
+            </div>
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>stegsolve.jar</pre>
+        </div>
+              <p class="flow-alt-note">Alat GUI (Java) untuk menjelajah bit-plane satu per satu secara visual, dipakai di luar terminal bila cara otomatis buntu.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">6</span>
+            <h4>Bandingkan dengan gambar lain (jika disediakan)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>compare asli.png modifikasi.png -highlight-color red diff.png</pre>
+        </div>
+          <p class="flow-note">Dipakai saat soal memberi dua gambar yang terlihat identik; perbedaan piksel akan ditandai merah.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>compare -metric AE asli.png modifikasi.png null: 2&gt;&amp;1</pre>
+        </div>
+              <p class="flow-alt-note">Versi numerik: mencetak jumlah piksel yang berbeda tanpa membuat gambar baru.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="jpeg">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.jpg, .jpeg</span>
+            <h4>JPEG / JPG</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>FF D8 FF E0 / FF D8 FF DB</code></span>
+        </div>
+        <p class="filetype-intro">JPEG sering dipakai untuk soal <code>steghide</code>/<code>outguess</code> karena kompresi DCT-nya cocok untuk steganografi domain frekuensi, bukan sekadar LSB biasa.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi tipe & cek thumbnail tersembunyi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b -i target.jpg</pre>
+        </div>
+          <p class="flow-note">Pastikan header JPEG sah (<code>FFD8FFE0</code>/<code>FFD8FFDB</code>).</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd -l 16 target.jpg</pre>
+        </div>
+              <p class="flow-alt-note">Cocokkan manual bila <code>file</code> gagal mengenali header yang sengaja dirusak.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Periksa metadata EXIF & thumbnail</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool -a -u -g1 target.jpg</pre>
+        </div>
+          <p class="flow-note">Kamera, GPS, komentar, atau thumbnail mini sering menyimpan potongan flag.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool -b -ThumbnailImage target.jpg &gt; thumb.jpg</pre>
+        </div>
+              <p class="flow-alt-note">Ekstrak thumbnail tersembunyi sebagai berkas terpisah untuk diperiksa lebih lanjut.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Coba ekstraksi steghide tanpa password</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>steghide extract -sf target.jpg -p &quot;&quot;</pre>
+        </div>
+          <p class="flow-note">Banyak soal CTF sengaja tidak memberi passphrase (dikosongkan).</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>stegseek --crack target.jpg /usr/share/wordlists/rockyou.txt</pre>
+        </div>
+              <p class="flow-alt-note">Brute-force passphrase dengan wordlist bila password kosong tidak berhasil.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Coba ekstraksi outguess (domain DCT)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>outguess -r target.jpg hasil_outguess.txt</pre>
+        </div>
+          <p class="flow-note">Algoritma berbeda dari steghide; coba ini kalau steghide/stegseek nihil.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>outguess -k &quot;kunci&quot; -r target.jpg hasil.txt</pre>
+        </div>
+              <p class="flow-alt-note">Jika soal memberi kata kunci khusus, sertakan lewat opsi <code>-k</code>.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek data tertanam setelah penanda akhir</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk -e target.jpg</pre>
+        </div>
+          <p class="flow-note">JPEG diakhiri byte <code>FF D9</code>; data tambahan setelah itu akan dideteksi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd target.jpg | tail -n 15</pre>
+        </div>
+              <p class="flow-alt-note">Periksa manual byte-byte terakhir berkas bila binwalk tidak menemukan tanda tangan apa pun.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="gif">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.gif</span>
+            <h4>GIF</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>47 49 46 38 39 61</code></span>
+        </div>
+        <p class="filetype-intro">Flag pada GIF biasanya tersembunyi di salah satu frame animasi, atau di blok komentar (comment extension) antar-frame.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi tipe & jumlah frame</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.gif</pre>
+        </div>
+          <p class="flow-note">Konfirmasi ini GIF sah sebelum memecahnya menjadi frame.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>identify target.gif</pre>
+        </div>
+              <p class="flow-alt-note">ImageMagick mencetak jumlah frame & dimensi tiap frame animasi.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Periksa metadata & string</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.gif</pre>
+        </div>
+          <p class="flow-note">Cek komentar tersembunyi di blok Comment Extension.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings -n 6 target.gif | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Saring langsung string yang terbaca dari data biner GIF.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Pecah menjadi frame satu per satu</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>convert target.gif frame_%02d.png</pre>
+        </div>
+          <p class="flow-note">Flag sering hanya muncul sekilas di satu frame spesifik.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ffmpeg -i target.gif frame_%02d.png</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif pemecah frame bila ImageMagick tidak tersedia/gagal.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Pindai tiap frame hasil pecahan</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zsteg -a frame_01.png</pre>
+        </div>
+          <p class="flow-note">Jalankan berulang untuk setiap frame (bisa dilakukan lewat loop shell) mencari LSB stego.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>for f in frame_*.png; do echo $f; zsteg -a &quot;$f&quot; | grep -i flag; done</pre>
+        </div>
+              <p class="flow-alt-note">Otomatisasi pemindaian seluruh frame sekaligus dalam satu perintah.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek berkas tertanam di luar struktur GIF</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.gif</pre>
+        </div>
+          <p class="flow-note">GIF jarang jadi wadah polyglot, tapi tetap layak dicek sebagai langkah terakhir.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>dd if=target.gif of=extra.bin bs=1 skip=OFFSET</pre>
+        </div>
+              <p class="flow-alt-note">Potong manual bila binwalk menunjukkan ada signature lain menempel.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="bmp">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.bmp</span>
+            <h4>BMP</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>42 4D</code></span>
+        </div>
+        <p class="filetype-intro">BMP tidak terkompresi sehingga ideal untuk LSB steganografi; header DIB-nya (ukuran, tinggi) juga sering sengaja dimanipulasi.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi header DIB</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.bmp</pre>
+        </div>
+          <p class="flow-note">Pastikan berkas BMP sah dan cek ukuran header DIB yang dilaporkan.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd -l 54 target.bmp</pre>
+        </div>
+              <p class="flow-alt-note">Periksa 54 byte pertama (header BMP standar) secara manual bila <code>file</code> ragu-ragu.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Steganografi LSB langsung</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zsteg -a target.bmp</pre>
+        </div>
+          <p class="flow-note">BMP adalah format paling nyaman untuk zsteg karena tidak ada kompresi yang merusak bit.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>convert target.bmp target.png &amp;&amp; zsteg -a target.png</pre>
+        </div>
+              <p class="flow-alt-note">Konversi dulu ke PNG bila header DIB tidak standar (misalnya berukuran 124 byte) sebelum dipindai.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Periksa metadata & string</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.bmp</pre>
+        </div>
+          <p class="flow-note">BMP jarang menyimpan metadata kaya, tapi tetap layak dicek.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings target.bmp | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Saring string biner langsung bila metadata kosong.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Cek berkas tertanam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.bmp</pre>
+        </div>
+          <p class="flow-note">Memeriksa apakah ada arsip atau gambar lain yang ditempel di akhir berkas.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>dd if=target.bmp of=extra.bin bs=1 skip=OFFSET</pre>
+        </div>
+              <p class="flow-alt-note">Potong manual dari offset yang ditemukan binwalk.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="pdf">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.pdf</span>
+            <h4>PDF</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>25 50 44 46</code></span>
+        </div>
+        <p class="filetype-intro">Flag di PDF bisa disembunyikan di balik teks yang tampak tersensor (kotak hitam), di object stream terkompresi zlib, sebagai lampiran berkas, atau di metadata dokumen.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi tipe & info dasar</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.pdf</pre>
+        </div>
+          <p class="flow-note">Konfirmasi header <code>%PDF</code> sah.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>pdfinfo target.pdf</pre>
+        </div>
+              <p class="flow-alt-note">Menampilkan versi PDF, jumlah halaman, dan metadata ringkas.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Ekstrak seluruh teks</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>pdftotext target.pdf -</pre>
+        </div>
+          <p class="flow-note">Cetak langsung ke terminal (tanda <code>-</code> berarti stdout); cari potongan flag dalam teks biasa.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings -n 6 target.pdf | grep -iE &quot;flag|ctf&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Saring string biner langsung bila teks tersensor/dikompresi tidak terbaca pdftotext.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Buka ulang struktur object (dekompresi stream)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>qpdf --qdf --object-streams=disable target.pdf unpacked.pdf</pre>
+        </div>
+          <p class="flow-note">Mengubah PDF jadi format QDF yang mudah dibaca manusia, lalu baca ulang dengan pdftotext/grep.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -c &quot;import re,zlib; d=open(&#x27;target.pdf&#x27;,&#x27;rb&#x27;).read(); print(zlib.decompress(re.search(rb&#x27;stream\r?\n(.*?)endstream&#x27;, d, re.S).group(1)))&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Dekompresi manual satu content stream zlib tertentu bila qpdf tidak cukup.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Ekstrak gambar yang tertanam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>pdfimages -all target.pdf img_</pre>
+        </div>
+          <p class="flow-note">Flag kadang disembunyikan di dalam gambar yang ditempel ke halaman PDF, bukan di teksnya.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.pdf</pre>
+        </div>
+              <p class="flow-alt-note">Cek juga apakah ada berkas lain (ZIP, PNG) yang ditempel di luar struktur PDF resmi.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Periksa metadata dokumen</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.pdf</pre>
+        </div>
+          <p class="flow-note">Field Author/Producer/Creator kadang memuat potongan flag.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>pdf-parser.py --search flag target.pdf</pre>
+        </div>
+              <p class="flow-alt-note">Mencari string "flag" di seluruh object PDF termasuk yang belum didekompresi.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="txt">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.txt</span>
+            <h4>TXT / Plaintext</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>— (tidak ada magic bytes khusus)</code></span>
+        </div>
+        <p class="filetype-intro">Soal berbasis teks biasa menyembunyikan flag lewat encoding berlapis (Base64 → Hex → ROT13, dst.), karakter tak terlihat (zero-width), atau pola spasi di akhir baris (whitespace steganography).</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Cek jenis encoding berkas</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.txt</pre>
+        </div>
+          <p class="flow-note">Pastikan ini benar-benar teks biasa (bukan UTF-16 atau biner yang disamarkan).</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>cat -A target.txt | head</pre>
+        </div>
+              <p class="flow-alt-note">Menampilkan karakter kontrol & whitespace tersembunyi (<code>$</code> di akhir baris, <code>^I</code> untuk tab, dll.).</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Cari pola flag langsung</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -ioE &quot;flag\{[^}]+\}&quot; target.txt</pre>
+        </div>
+          <p class="flow-note">Coba pola flag paling umum terlebih dahulu.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -ioE &quot;[a-z0-9_]+\{[^}]+\}&quot; target.txt</pre>
+        </div>
+              <p class="flow-alt-note">Pola lebih longgar untuk nama event CTF selain 'flag', misalnya 'picoCTF{...}' atau 'htb{...}'.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Coba decode Base64</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>base64 -d target.txt</pre>
+        </div>
+          <p class="flow-note">Encoding paling sering dipakai lapisan pertama.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd -r -p target.txt</pre>
+        </div>
+              <p class="flow-alt-note">Coba sebagai string Hex murni bila Base64 gagal/menghasilkan sampah.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Coba decode ROT13 / Caesar</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -c &quot;import codecs; print(codecs.decode(open(&#x27;target.txt&#x27;).read(), &#x27;rot_13&#x27;))&quot;</pre>
+        </div>
+          <p class="flow-note">Lapisan klasik yang sering dikombinasikan dengan Base64/Hex.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>echo &quot;ISI_FILE&quot; | tr &#x27;A-Za-z&#x27; &#x27;N-ZA-Mn-za-m&#x27;</pre>
+        </div>
+              <p class="flow-alt-note">Versi shell murni untuk ROT13 tanpa Python.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek steganografi whitespace</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -m snow -C target.txt</pre>
+        </div>
+          <p class="flow-note">Tool <code>snow</code> menyembunyikan data di spasi/tab akhir baris yang tidak terlihat mata.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -nP &#x27; +$&#x27; target.txt</pre>
+        </div>
+              <p class="flow-alt-note">Periksa manual baris mana saja yang punya spasi mencurigakan di akhir baris.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="archive">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.zip, .rar, .7z, .tar.gz</span>
+            <h4>Arsip (ZIP/RAR/7z)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>50 4B 03 04 / 52 61 72 21 / 37 7A BC AF</code></span>
+        </div>
+        <p class="filetype-intro">Arsip sering sengaja dikunci password, dikompresi berlapis-lapis, atau dirusak di bagian End Of Central Directory agar tidak bisa langsung diekstrak.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Lihat isi tanpa mengekstrak</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip -l target.zip</pre>
+        </div>
+          <p class="flow-note">Mengintip daftar nama berkas di dalam arsip sebelum memutuskan langkah berikutnya.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>7z l target.zip</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif untuk melihat isi arsip 7z/rar yang tidak didukung <code>unzip</code>.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Ekstraksi normal</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip target.zip</pre>
+        </div>
+          <p class="flow-note">Jika arsip tidak dikunci dan tidak rusak, ini langkah tercepat.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>7z x target.zip -ooutput/</pre>
+        </div>
+              <p class="flow-alt-note">Dipakai bila <code>unzip</code> menolak format tertentu (mis. metode kompresi yang tidak didukung).</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Jika terkunci password</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zip2john target.zip &gt; hash.txt &amp;&amp; john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt</pre>
+        </div>
+          <p class="flow-note">Membuat hash lalu brute-force dengan wordlist umum.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt target.zip</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif lebih cepat khusus ZIP tanpa perlu John the Ripper.</p>
+            </div>
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>rar2john target.rar &gt; hash.txt &amp;&amp; john hash.txt</pre>
+        </div>
+              <p class="flow-alt-note">Versi untuk arsip RAR yang terkunci password.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Jika arsip rusak/corrupt</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zip -FF target.zip --out fixed.zip</pre>
+        </div>
+          <p class="flow-note">Memperbaiki End Of Central Directory yang rusak/hilang.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -c &quot;d=open(&#x27;target.zip&#x27;,&#x27;rb&#x27;).read(); i=d.rfind(b&#x27;PK\x05\x06&#x27;); open(&#x27;fixed.zip&#x27;,&#x27;wb&#x27;).write(d[:i+22])&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Potong manual sampai akhir signature EOCD bila <code>zip -FF</code> tidak cukup.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="audio">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.wav, .mp3</span>
+            <h4>Audio (WAV/MP3)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>52 49 46 46 ... 57 41 56 45 (WAV)</code></span>
+        </div>
+        <p class="filetype-intro">Flag audio biasanya tersembunyi secara visual di spektrogram, di bit LSB tiap sampel (khusus WAV), atau sebagai nada DTMF/kode Morse yang harus didekode.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Validasi & cek metadata</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.wav</pre>
+        </div>
+          <p class="flow-note">Pastikan format audio dikenali dengan benar.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.wav</pre>
+        </div>
+              <p class="flow-alt-note">Cek tag ID3/comment yang kadang memuat potongan flag.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Lihat spektrogram</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>sox target.wav -n spectrogram -o spektrogram.png</pre>
+        </div>
+          <p class="flow-note">Banyak soal menggambar teks/QR code langsung di frekuensi suara, hanya terlihat di gambar ini.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>audacity target.wav</pre>
+        </div>
+              <p class="flow-alt-note">Buka manual di Audacity (GUI) untuk melihat spektrogram interaktif bila gambar statis kurang jelas.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Coba ekstraksi steghide</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>steghide extract -sf target.wav -p &quot;&quot;</pre>
+        </div>
+          <p class="flow-note">Steghide mendukung WAV selain JPEG; coba password kosong dulu.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>stegolsb wavsteg -r -i target.wav -o out.bin -n 1</pre>
+        </div>
+              <p class="flow-alt-note">Ekstraksi LSB manual per sampel bila steghide tidak mendeteksi payload apa pun.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Decode nada DTMF/Morse</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>multimon-ng -t wav -a DTMF target.wav</pre>
+        </div>
+          <p class="flow-note">Dipakai bila terdengar nada telepon berulang (DTMF) dalam rekaman.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>sox target.wav -n spectrogram -o morse.png &amp;&amp; xdg-open morse.png</pre>
+        </div>
+              <p class="flow-alt-note">Dekode kode Morse secara manual dari pola titik-strip yang terlihat di spektrogram.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek string & berkas tertanam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings target.wav | grep -i flag</pre>
+        </div>
+          <p class="flow-note">Langkah cepat terakhir sebelum mencoba tool yang lebih berat.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.wav</pre>
+        </div>
+              <p class="flow-alt-note">Periksa apakah ada berkas lain yang ditempel di akhir data audio.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="video">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.mp4, .avi, .mkv</span>
+            <h4>Video (MP4/AVI/MKV)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>bervariasi per container (cek dgn ffprobe)</code></span>
+        </div>
+        <p class="filetype-intro">Flag video biasa tersembunyi di satu frame spesifik, di track audio kedua, atau di metadata container itu sendiri.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Cek metadata & struktur stream</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ffprobe -show_format -show_streams target.mp4</pre>
+        </div>
+          <p class="flow-note">Melihat codec, durasi, dan jumlah stream (video/audio/subtitle) sebelum ekstraksi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.mp4</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif cepat untuk melihat metadata ringkas tanpa detail stream.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Ekstrak frame menjadi gambar diam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ffmpeg -i target.mp4 -vf fps=1 frame_%04d.png</pre>
+        </div>
+          <p class="flow-note">Satu frame per detik; cukup untuk memindai apakah ada flag/QR yang muncul sekilas.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ffmpeg -i target.mp4 -vf fps=10 frame_%04d.png</pre>
+        </div>
+              <p class="flow-alt-note">Sampling lebih rapat (10 frame/detik) bila momen flag muncul sangat singkat.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Pindai QR code / teks di tiap frame</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>zbarimg frame_*.png 2&gt;/dev/null | grep -i QR-Code</pre>
+        </div>
+          <p class="flow-note">Memindai semua frame hasil ekstraksi sekaligus mencari QR code.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tesseract frame_0001.png stdout</pre>
+        </div>
+              <p class="flow-alt-note">OCR tiap frame satu per satu bila yang dicari adalah teks, bukan QR code.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Ekstrak track audio tambahan</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ffmpeg -i target.mp4 -map 0:a:1 track2.wav</pre>
+        </div>
+          <p class="flow-note">Beberapa video punya lebih dari satu track audio; track kedua kerap jadi tempat flag disembunyikan (lihat kategori Audio).</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>mediainfo target.mp4</pre>
+        </div>
+              <p class="flow-alt-note">Konfirmasi dulu jumlah track audio yang tersedia sebelum memilih indeks <code>-map</code> yang tepat.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cek berkas tertanam</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.mp4</pre>
+        </div>
+          <p class="flow-note">Langkah terakhir untuk memastikan tidak ada arsip/gambar lain yang ditempel di container video.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings target.mp4 | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Saring string biner langsung sebagai pengecekan cepat tambahan.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="pcap">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.pcap, .pcapng</span>
+            <h4>PCAP (Jaringan)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>D4 C3 B2 A1 / 0A 0D 0D 0A</code></span>
+        </div>
+        <p class="filetype-intro">Flag jaringan biasanya ada di salah satu objek HTTP yang diunduh, query DNS yang tidak biasa, atau payload mentah di salah satu TCP stream.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Ringkasan protokol & percakapan</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tshark -r target.pcap -q -z io,phs</pre>
+        </div>
+          <p class="flow-note">Melihat protokol apa saja yang muncul (HTTP, DNS, FTP, dll.) sebagai titik awal investigasi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tshark -r target.pcap -q -z conv,tcp</pre>
+        </div>
+              <p class="flow-alt-note">Menampilkan daftar percakapan TCP untuk menentukan koneksi mana yang paling mencurigakan.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Ekstrak objek HTTP</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tshark -r target.pcap --export-objects http,objek_http/ -q</pre>
+        </div>
+          <p class="flow-note">Semua berkas yang pernah diunduh lewat HTTP akan disalin ke folder <code>objek_http/</code>.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>wireshark target.pcap</pre>
+        </div>
+              <p class="flow-alt-note">Buka manual di Wireshark lalu File &gt; Export Objects &gt; HTTP bila versi command-line kurang fleksibel.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Rekonstruksi TCP stream mentah</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tcpflow -r target.pcap -o aliran_tcp/</pre>
+        </div>
+          <p class="flow-note">Menyusun ulang percakapan TCP byte demi byte, berguna untuk protokol selain HTTP.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tshark -r target.pcap -q -z follow,tcp,ascii,0</pre>
+        </div>
+              <p class="flow-alt-note">Melihat isi satu TCP stream tertentu langsung dari tshark tanpa tool tambahan.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Cari pola flag di seluruh hasil ekstraksi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -rniE &quot;flag\{|ctf\{&quot; aliran_tcp/ objek_http/</pre>
+        </div>
+          <p class="flow-note">Satu perintah untuk menyaring seluruh folder hasil langkah sebelumnya.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>tshark -r target.pcap -Y &quot;dns.flags.response==0&quot; -T fields -e dns.qry.name | sort -u</pre>
+        </div>
+              <p class="flow-alt-note">Khusus kecurigaan DNS tunneling/eksfiltrasi: lihat semua domain unik yang pernah di-query.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="diskimage">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.img, .dd, .e01</span>
+            <h4>Disk Image (.img/.dd/E01)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>bervariasi (cek dgn mmls)</code></span>
+        </div>
+        <p class="filetype-intro">Investigasi filesystem untuk menemukan berkas yang sudah dihapus, partisi tersembunyi, atau data di slack space.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Lihat tabel partisi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>mmls target.img</pre>
+        </div>
+          <p class="flow-note">Menentukan offset tiap partisi sebelum menganalisis lebih dalam.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.img</pre>
+        </div>
+              <p class="flow-alt-note">Pengecekan cepat jenis image (raw, E01, VMDK, dst.) sebelum memilih tool yang tepat.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Daftar seluruh berkas (termasuk yang terhapus)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>fls -r -d -o OFFSET target.img</pre>
+        </div>
+          <p class="flow-note">Opsi <code>-d</code> menampilkan khusus entri yang sudah dihapus namun datanya mungkin masih ada.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>fls -r -o OFFSET target.img</pre>
+        </div>
+              <p class="flow-alt-note">Tanpa <code>-d</code> untuk melihat seluruh berkas aktif terlebih dahulu sebagai pembanding.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Ekstrak berkas berdasarkan inode</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>icat -o OFFSET target.img INODE &gt; hasil.bin</pre>
+        </div>
+          <p class="flow-note">Mengambil isi berkas tertentu (termasuk yang sudah dihapus) berdasarkan nomor inode dari langkah sebelumnya.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>icat -s -o OFFSET target.img INODE &gt; slack.bin</pre>
+        </div>
+              <p class="flow-alt-note">Opsi <code>-s</code> mengekstrak slack space, area sisa yang kadang masih menyimpan data lama.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Mount &amp; jelajah manual</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>sudo losetup -Pf --show target.img &amp;&amp; sudo mount -o ro /dev/loop0p1 /mnt/ctf_disk</pre>
+        </div>
+          <p class="flow-note">Me-mount partisi sebagai read-only untuk dijelajah seperti folder biasa.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>bulk_extractor -o hasil_bulk/ target.img</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif tanpa perlu mount: memindai seluruh image mencari email/URL/fragmen berkas sekaligus.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Cari pola flag di seluruh hasil</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -rniE &quot;flag\{&quot; /mnt/ctf_disk 2&gt;/dev/null</pre>
+        </div>
+          <p class="flow-note">Menyaring seluruh isi partisi yang sudah di-mount.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>foremost -i target.img -o carved/</pre>
+        </div>
+              <p class="flow-alt-note">Carving menyeluruh sebagai langkah terakhir bila flag ternyata berada di berkas yang sudah terhapus & tidak ter-mount.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="memdump">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.raw, .mem, .vmem</span>
+            <h4>Memory Dump (.raw/.mem/.vmem)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>— (gunakan Volatility untuk deteksi profil)</code></span>
+        </div>
+        <p class="filetype-intro">Analisis struktur proses & memori yang sedang berjalan saat dump diambil, memakai framework Volatility 3.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Identifikasi profil sistem operasi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.info</pre>
+        </div>
+          <p class="flow-note">Memastikan Volatility mengenali versi Windows yang didukung dalam dump ini.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw banners.Banners</pre>
+        </div>
+              <p class="flow-alt-note">Untuk dump Linux, cari banner kernel sebagai pengganti <code>windows.info</code>.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Lihat daftar proses berjalan</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.pslist</pre>
+        </div>
+          <p class="flow-note">Proses mencurigakan (nama aneh, parent-child tidak wajar) sering jadi petunjuk utama.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.pstree</pre>
+        </div>
+              <p class="flow-alt-note">Tampilan hierarki parent-child proses, lebih mudah menemukan proses yang "menyusup".</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Cek command line tiap proses</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.cmdline</pre>
+        </div>
+          <p class="flow-note">Argumen command line proses mencurigakan bisa langsung memuat flag atau password.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.cmdscan</pre>
+        </div>
+              <p class="flow-alt-note">Mencari histori command yang diketik di Command Prompt, termasuk yang prosesnya sudah ditutup.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Cari berkas menarik di memori</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.filescan | grep -iE &quot;flag|desktop|secret&quot;</pre>
+        </div>
+          <p class="flow-note">Memindai semua referensi berkas yang sempat terbuka di memori.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.dumpfiles --virtaddr ADDR</pre>
+        </div>
+              <p class="flow-alt-note">Mengekstrak isi berkas tertentu berdasarkan alamat virtual yang ditemukan langkah sebelumnya.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Pengecekan cepat tambahan</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings memory.raw | grep -i flag</pre>
+        </div>
+          <p class="flow-note">Dipakai paralel dengan analisis Volatility sebagai jaring pengaman tambahan.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>vol -f memory.raw windows.hashdump</pre>
+        </div>
+              <p class="flow-alt-note">Bila flag ternyata berupa kredensial/hash password pengguna.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="apk">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.apk</span>
+            <h4>APK (Android)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>50 4B 03 04 (APK = ZIP)</code></span>
+        </div>
+        <p class="filetype-intro">Flag APK biasanya tersembunyi di resource <code>strings.xml</code>, konstanta kode smali/Java, atau berkas tambahan di folder <code>assets/</code>.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Lihat isi APK tanpa dekompilasi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip -l target.apk</pre>
+        </div>
+          <p class="flow-note">APK sejatinya arsip ZIP; intip dulu strukturnya sebelum memilih tool dekompilasi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.apk</pre>
+        </div>
+              <p class="flow-alt-note">Konfirmasi cepat bahwa berkas memang APK/ZIP yang sah.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Dekompilasi penuh</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>apktool d target.apk -o out/</pre>
+        </div>
+          <p class="flow-note">Menghasilkan resource asli & kode smali (bytecode Dalvik yang terbaca manusia).</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>jadx -d out_jadx/ target.apk</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif yang mendekompilasi langsung ke kode semu mirip Java, umumnya lebih mudah dibaca.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Cari pola flag di seluruh kode</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -rniE &quot;flag\{&quot; out/</pre>
+        </div>
+          <p class="flow-note">Menyaring seluruh hasil dekompilasi apktool sekaligus.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>grep -rniE &quot;flag\{&quot; out_jadx/</pre>
+        </div>
+              <p class="flow-alt-note">Lakukan juga pada hasil jadx, karena kadang satu tool melewatkan string yang ditemukan tool lain.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Cek resource string & assets</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>cat out/res/values/strings.xml | grep -i flag</pre>
+        </div>
+          <p class="flow-note">String yang didefinisikan di XML resource aplikasi, sering terlewat oleh grep rekursif tahap sebelumnya.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip -p target.apk assets/* | strings | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Folder <code>assets/</code> sering jadi tempat menaruh berkas tambahan (gambar, teks) yang tidak dikompilasi.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="office">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">.docx, .xlsx, .pptx</span>
+            <h4>Dokumen Office (DOCX/XLSX/PPTX)</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>50 4B 03 04 (OOXML = ZIP)</code></span>
+        </div>
+        <p class="filetype-intro">Format OOXML modern sejatinya adalah arsip ZIP; makro VBA (format lama .doc/.xls) sering jadi tempat flag atau kode berbahaya disembunyikan.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Lihat struktur internal dokumen</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip -l target.docx</pre>
+        </div>
+          <p class="flow-note">Dokumen Office modern (.docx/.xlsx/.pptx) adalah ZIP berisi berkas XML.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b target.docx</pre>
+        </div>
+              <p class="flow-alt-note">Pengecekan cepat format sebelum membongkar isinya.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Ekstrak & cari pola flag di XML</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>unzip target.docx -d extracted/ &amp;&amp; grep -rniE flag extracted/</pre>
+        </div>
+          <p class="flow-note">Flag kadang disisipkan langsung di teks dokumen atau di komentar XML tersembunyi.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>cat extracted/word/document.xml | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Fokus langsung ke berkas isi utama dokumen Word bila pencarian rekursif terlalu ramai hasil.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Periksa metadata dokumen</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>exiftool target.docx</pre>
+        </div>
+          <p class="flow-note">Field Author/Company/Comments sering memuat potongan flag.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings target.docx | grep -i flag</pre>
+        </div>
+              <p class="flow-alt-note">Saring string biner langsung sebagai pengecekan cepat tambahan.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Cek makro VBA tersembunyi</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>olevba target.docx</pre>
+        </div>
+          <p class="flow-note">Dipakai khusus bila dokumen mengandung makro (umumnya format lama <code>.doc</code>/<code>.xls</code> biner OLE); makro sering memuat logika penyusun flag.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target.docx</pre>
+        </div>
+              <p class="flow-alt-note">Periksa juga apakah ada berkas lain yang ditempel di luar struktur ZIP/OLE resmi.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+<div class="filetype-panel" data-filetype-panel="unknown">
+        <div class="filetype-panel-head">
+          <div>
+            <span class="filetype-ext">(tidak ada / data.bin)</span>
+            <h4>Tidak Diketahui / Tanpa Ekstensi</h4>
+          </div>
+          <span class="filetype-magic">Magic bytes: <code>— (harus diidentifikasi manual)</code></span>
+        </div>
+        <p class="filetype-intro">Saat perintah <code>file</code> sama sekali tidak mengenali formatnya (hanya tertulis "data"), lakukan identifikasi manual secara sistematis sebelum memilih strategi lanjutan.</p>
+        <ol class="decision-flow">
+          <li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">1</span>
+            <h4>Identifikasi tipe & MIME</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>file -b -i target</pre>
+        </div>
+          <p class="flow-note">Langkah wajib pertama untuk semua berkas tanpa ekstensi yang jelas.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xxd -l 32 target</pre>
+        </div>
+              <p class="flow-alt-note">Cocokkan 32 byte pertama secara manual ke tabel magic bytes bila <code>file</code> hanya mencetak "data".</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">2</span>
+            <h4>Analisis tingkat keacakan (entropy)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>ent target</pre>
+        </div>
+          <p class="flow-note">Entropy mendekati 8.0 menandakan data terenkripsi/terkompresi; jauh di bawah itu menandakan teks/kode mentah.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>binwalk target</pre>
+        </div>
+              <p class="flow-alt-note">Memindai tanda tangan format apa pun yang mungkin dikenali meskipun ekstensinya hilang.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">3</span>
+            <h4>Telusuri string & struktur manual</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>strings -n 6 target | head -n 50</pre>
+        </div>
+          <p class="flow-note">Melihat sekilas apakah ada potongan teks bermakna di dalam data biner.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>hexdump -C target | less</pre>
+        </div>
+              <p class="flow-alt-note">Telusuri byte demi byte secara manual bila strings tidak menunjukkan apa pun yang berguna.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">4</span>
+            <h4>Carving menyeluruh</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>foremost -i target -o carved/</pre>
+        </div>
+          <p class="flow-note">Mencoba memulihkan berkas apa pun yang tersembunyi di dalamnya berdasarkan signature umum.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>bulk_extractor -o hasil_bulk/ target</pre>
+        </div>
+              <p class="flow-alt-note">Alternatif yang lebih menyeluruh untuk berkas besar, memindai email/URL/fragmen sekaligus.</p>
+            </div>
+          </div>
+        </li>
+<li class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">5</span>
+            <h4>Coba XOR satu-byte (bila entropy sedang)</h4>
+          </div>
+          <div class="term">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Command utama</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>xortool target</pre>
+        </div>
+          <p class="flow-note">Dipakai bila entropy tidak terlalu tinggi dan dicurigai hanya disamarkan dengan XOR kunci berulang.</p>
+          
+          <div class="flow-alt">
+            <span class="flow-alt-label">&#8627; Jika cara di atas tidak berhasil / tidak ditemukan apa pun:</span>
+            
+            <div class="flow-alt-item">
+              <div class="term term-alt">
+          <div class="term-bar">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-label">Perintah alternatif</span>
+            <button class="copy-btn" onclick="copyCode(this)" aria-label="Salin perintah">
+              <svg class="ic-copy" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span>Salin</span>
+            </button>
+          </div>
+          <pre><span class="prompt">$</span>python3 -c &quot;d=open(&#x27;target&#x27;,&#x27;rb&#x27;).read();\n[print(k, bytes(b^k for b in d[:40])) for k in range(256)]&quot;</pre>
+        </div>
+              <p class="flow-alt-note">Brute-force manual seluruh 256 kemungkinan kunci XOR satu-byte sebagai upaya terakhir.</p>
+            </div>
+          </div>
+        </li>
+        </ol>
+      </div>
+      </div>
+    </section>
+
 <section class="stage methodology" id="methodology" data-stage="methodology">
       <div class="stage-head">
         <span class="stage-num">WF</span>
@@ -2721,6 +5645,7 @@ footer{max-width:var(--maxw); margin:0 auto; padding:2rem 1.5rem 3rem; color:var
     ["stage4","04","Carving &amp; Arsip"],
     ["stage5","05","PCAP, Disk &amp; Memori"],
     ["stage6","06","Artefak Sistem &amp; Git"],
+    ["filetypes","FT","Panduan per Tipe File"],
     ["methodology","WF","Alur Kerja"]
   ];
   function buildNav(container, isMobile){
@@ -2834,6 +5759,18 @@ footer{max-width:var(--maxw); margin:0 auto; padding:2rem 1.5rem 3rem; color:var
       checkEl.textContent = isChecked ? '✓' : (idx+1);
       checks[key] = isChecked;
       saveChecks(checks);
+    });
+  });
+
+  /* ---------- TAMBAHAN: Pill switcher "Panduan Berdasarkan Tipe File" ---------- */
+  var filetypePills = Array.prototype.slice.call(document.querySelectorAll('#filetypePills .filetype-pill'));
+  filetypePills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      var id = pill.getAttribute('data-filetype-pill');
+      filetypePills.forEach(function(p){ p.classList.toggle('active', p === pill); });
+      Array.prototype.slice.call(document.querySelectorAll('#filetypePanels .filetype-panel')).forEach(function(panel){
+        panel.classList.toggle('active', panel.getAttribute('data-filetype-panel') === id);
+      });
     });
   });
 })();
