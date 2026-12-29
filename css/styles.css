@@ -145,12 +145,12 @@ main{min-width:0;}
   pointer-events:none;
 }
 .hero-eyebrow{
-  display:inline-flex; align-items:center; gap:0.5rem; white-space:nowrap; width:fit-content; max-width:100%;
+  display:inline-block; white-space:nowrap; max-width:100%;
   font-family:var(--font-mono); font-size:0.74rem;
   color:var(--teal); border:1px solid color-mix(in srgb, var(--teal) 40%, transparent); padding:0.3rem 0.7rem;
   border-radius:999px; margin-bottom:1rem;
 }
-.hero-eyebrow i{width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block;}
+.hero-eyebrow i{width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block; margin-right:0.5rem; vertical-align:middle;}
 .hero h1{font-size:clamp(1.6rem, 2.6vw, 2.15rem); font-weight:700; letter-spacing:-0.02em; margin:0 0 0.75rem; max-width:34ch; position:relative;}
 .hero p{color:var(--ink-dim); font-size:1rem; max-width:62ch; margin:0 0 1.5rem; position:relative;}
 .hero-stats{display:flex; gap:0.85rem; flex-wrap:wrap; position:relative;}
