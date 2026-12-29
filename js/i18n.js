@@ -24,8 +24,8 @@ export const TRANSLATIONS = {
   "en": "Search commands"
  },
  "k0004": {
-  "id": "<i/>Live Reference · Kali Linux",
-  "en": "<i/>Live Reference · Kali Linux"
+  "id": "<i></i>Referensi Langsung · Kali Linux",
+  "en": "<i></i>Live Reference · Kali Linux"
  },
  "k0005": {
   "id": "Panduan investigasi CTF Digital Forensics",
