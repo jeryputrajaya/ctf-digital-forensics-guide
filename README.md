@@ -1,10 +1,10 @@
 # Berkas Investigasi — CTF Digital Forensics Cheatsheet
 
-[![Tests](https://github.com/jeryputrajaya/Panduan-investigasi-CTF-Digital-Forensics/actions/workflows/test.yml/badge.svg)](https://github.com/jeryputrajaya/Panduan-investigasi-CTF-Digital-Forensics/actions/workflows/test.yml)
+[![Tests](https://github.com/jeryputrajaya/ctf-digital-forensics-guide/actions/workflows/test.yml/badge.svg)](https://github.com/jeryputrajaya/ctf-digital-forensics-guide/actions/workflows/test.yml)
 
 A searchable, copy-ready reference for Capture The Flag (CTF) digital forensics challenges: **226 terminal commands** organized into six investigation stages, a guided workflow for 15 file types, and a step-by-step methodology checklist. The interface is **bilingual (English/Indonesian)** with an EN/ID toggle in the top bar — English by default, choice persisted — written for CTF players learning forensic investigation on Kali Linux.
 
-**Live demo:** https://jeryputrajaya.github.io/Panduan-investigasi-CTF-Digital-Forensics/
+**Live demo:** https://jeryputrajaya.github.io/ctf-digital-forensics-guide/
 
 ## Features
 
@@ -55,8 +55,8 @@ assets/logo.png         Site logo
 ## Run locally
 
 ```bash
-git clone https://github.com/jeryputrajaya/Panduan-investigasi-CTF-Digital-Forensics.git
-cd Panduan-investigasi-CTF-Digital-Forensics
+git clone https://github.com/jeryputrajaya/ctf-digital-forensics-guide.git
+cd ctf-digital-forensics-guide
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
