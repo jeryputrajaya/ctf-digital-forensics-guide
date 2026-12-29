@@ -1,4 +1,4 @@
-# Berkas Investigasi — CTF Digital Forensics Cheatsheet
+# Case Files — CTF Digital Forensics Cheatsheet
 
 [![Tests](https://github.com/jeryputrajaya/ctf-digital-forensics-guide/actions/workflows/test.yml/badge.svg)](https://github.com/jeryputrajaya/ctf-digital-forensics-guide/actions/workflows/test.yml)
 
